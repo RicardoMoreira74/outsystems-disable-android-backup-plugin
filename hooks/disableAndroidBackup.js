@@ -20,7 +20,7 @@ module.exports = function (context) {
 
   let manifest = fs.readFileSync(manifestPath, "utf8");
 
-  const applicationTagRegex = /<application\b([^>]*)>/;
+  const applicationTagRegex = /<application\\b([^>]*)>/;
 
   if (!applicationTagRegex.test(manifest)) {
     console.log("[disable-android-backup] <application> tag not found. Skipping.");
@@ -31,15 +31,15 @@ module.exports = function (context) {
     let updated = match;
 
     if (/android:allowBackup="[^"]*"/.test(updated)) {
-      updated = updated.replace(/android:allowBackup="[^"]*"/, 'android:allowBackup="false"');
+      updated = updated.replace(
+        /android:allowBackup="[^"]*"/,
+        'android:allowBackup="false"'
+      );
     } else {
-      updated = updated.replace("<application", '<application android:allowBackup="false"');
-    }
-
-    if (/android:fullBackupContent="[^"]*"/.test(updated)) {
-      updated = updated.replace(/android:fullBackupContent="[^"]*"/, 'android:fullBackupContent="false"');
-    } else {
-      updated = updated.replace("<application", '<application android:fullBackupContent="false"');
+      updated = updated.replace(
+        "<application",
+        '<application android:allowBackup="false"'
+      );
     }
 
     return updated;
@@ -47,5 +47,5 @@ module.exports = function (context) {
 
   fs.writeFileSync(manifestPath, manifest, "utf8");
 
-  console.log("[disable-android-backup] Android backup disabled successfully.");
+  console.log("[disable-android-backup] android:allowBackup=false applied successfully.");
 };
